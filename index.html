@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Noel cho Na iu 🎄</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(#0f2027, #203a43, #2c5364);
+  color: white;
+  overflow: hidden;
+}
+
+/* CARD CHUNG */
+.card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.box {
+  background: rgba(0,0,0,0.65);
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  max-width: 380px;
+  z-index: 10;
+}
+
+.hidden { display: none; }
+
+.envelope {
+  font-size: 90px;
+  cursor: pointer;
+  animation: shake 1.5s infinite;
+}
+
+@keyframes shake {
+  0% { transform: rotate(0); }
+  25% { transform: rotate(2deg); }
+  50% { transform: rotate(-2deg); }
+  75% { transform: rotate(2deg); }
+  100% { transform: rotate(0); }
+}
+
+button {
+  margin-top: 20px;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 30px;
+  background: #ff4757;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* VIDEO FULL SCREEN */
+video {
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+}
+
+/* TUYẾT + CÂY */
+.fall {
+  position: fixed;
+  top: -10px;
+  pointer-events: none;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TRANG 1 -->
+<div class="card" id="page1">
+  <div class="box">
+    <div class="envelope" onclick="openEnvelope()">💌</div>
+    <h2>Thư Noel</h2>
+    <p>Bấm vào phong thư nha cục zang🎄</p>
+  </div>
+</div>
+
+<!-- TRANG 2 -->
+<div class="card hidden" id="page2">
+  <div class="box">
+    <h2>Gửi ebe Na 💖</h2>
+    <p>
+      Chào cô bé dth nhứt của anhhh, anh lại nhớ đến nụ cười xinh đẹp của em nữa òii. Mỗi khoảnh khắc bên em đều như một món quà quý giá mà anh luôn nâng niu:33.<br>
+      <br>
+      Trong Giáng sinh này, anh muốn nói rằng: "Cảm ơn em đã đến bên anh, làm nắng ấm trái tim anh và mang đến cho anh những điều kì dịu nhứt. Anh yêu em nhiều lắmmm:< .
+
+Chúc bé Na của anh có một Giáng sinh thật lãng mạn và đầy ắp yêu thương. Mong rằng tình cảm của chúng ta sẽ mãi mãi bền chặt như cây thông Noel luôn xanh tươi em nhoé:33.<br>
+      MÃI YÊU EM LINA<3🎄
+    </p>
+    <button onclick="showVideo()">Tiếp tục ➜</button>
+  </div>
+</div>
+
+<!-- TRANG 3: VIDEO -->
+<div class="card hidden" id="page3">
+  <video id="myVideo" controls>
+    <source src="video.mp4" type="video/mp4">
+    Trình duyệt không hỗ trợ video.
+  </video>
+</div>
+
+<script>
+function openEnvelope() {
+  page1.classList.add("hidden");
+  page2.classList.remove("hidden");
+}
+
+function showVideo() {
+  page2.classList.add("hidden");
+  page3.classList.remove("hidden");
+  document.getElementById("myVideo").play();
+}
+
+/* TẠO TUYẾT + CÂY */
+const icons = ["❄️", "🎄"];
+
+setInterval(() => {
+  const el = document.createElement("div");
+  el.className = "fall";
+  el.innerText = icons[Math.floor(Math.random() * icons.length)];
+  el.style.left = Math.random() * 100 + "vw";
+  el.style.fontSize = Math.random() * 20 + 15 + "px";
+  el.style.animationDuration = Math.random() * 5 + 5 + "s";
+  document.body.appendChild(el);
+
+  setTimeout(() => el.remove(), 10000);
+}, 300);
+</script>
+
+</body>
+</html>
